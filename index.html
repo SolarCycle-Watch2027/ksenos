@@ -187,22 +187,22 @@
     fr:{w:'Bienvenue à la Première',d:'00:00 1 janvier 2027',wish:'Faites un vœu avant zéro.',r:'Temps restant',u:['jour','jours','heure','heures','minute','minutes','seconde','secondes']}
   };
   const HELLO_I18N = {
-    nl:'Hallo, lieve Vriend, en gelukkig nieuwjaar!',
-    en:'Hello, dear Friend, and Happy New Year!',
-    uk:'Вітаю, дорогий Друже, і з Новим роком!',
-    ru:'Здравствуй, дорогой Друг, и с Новым годом!',
-    he:'שלום, חבר יקר, ושנה טובה!',
-    ar:'مرحباً، أيها الصديق العزيز، وسنة جديدة سعيدة!',
-    tr:'Merhaba, sevgili Dostum, ve mutlu yıllar!',
-    ku:'Silav, Hevalê hêja, û sala nû pîroz be!',
-    ja:'こんにちは、大切な友よ、そして明けましておめでとう！',
-    zh:'你好，亲爱的朋友，新年快乐！',
-    ur:'سلام، عزیز دوست، اور نیا سال مبارک!',
-    hi:'नमस्ते, प्रिय मित्र, और नया साल मुबारक!',
-    pt:'Olá, querido Amigo, e feliz Ano Novo!',
-    es:'Hola, querido Amigo, ¡y feliz Año Nuevo!',
-    it:'Ciao, caro Amico, e felice Anno Nuovo!',
-    fr:'Bonjour, cher Ami, et bonne année !'
+    nl:'Hallo, lieve Familie!<br>Gelukkig nieuwjaar!',
+    en:'Hello, dear Family!<br>Happy New Year!',
+    uk:'Вітаю, дорога Сім\'є!<br>З Новим роком!',
+    ru:'Здравствуй, дорогая Семья!<br>С Новым Годом!',
+    he:'שלום, משפחה יקרה!<br>שנה טובה!',
+    ar:'مرحباً، أيتها العائلة العزيزة!<br>سنة جديدة سعيدة!',
+    tr:'Merhaba, sevgili Ailem!<br>Mutlu yıllar!',
+    ku:'Silav, Malbata hêja!<br>Sala nû pîroz be!',
+    ja:'こんにちは、大切な家族よ！<br>明けましておめでとう！',
+    zh:'你好，亲爱的家人！<br>新年快乐！',
+    ur:'سلام، عزیز خاندان!<br>نیا سال مبارک!',
+    hi:'नमस्ते, प्रिय परिवार!<br>नया साल मुबारक!',
+    pt:'Olá, querida Família!<br>Feliz Ano Novo!',
+    es:'Hola, querida Familia!<br>¡Feliz Año Nuevo!',
+    it:'Ciao, cara Famiglia!<br>Felice Anno Nuovo!',
+    fr:'Bonjour, chère Famille !<br>Bonne année !'
   };
   const BOT_I18N = {
   en:{t:'Proverbs',w:'Welcome. This is SOLAR CYCLE Watch 2027. Choose a question below.',q:['About SOLAR CYCLE','How use','YTB / INSTAGRAM','Setting','MENU','Copyright'],a:['A visual model of the cycles of time.','The use of SOLAR CYCLE is undertaken at one\'s own responsibility. Content 18+.\n\nSOLAR CYCLE is an artistic project. The site offers no medical, psychological, financial, or other counsel. The decision concerning use, duration of viewing, and action thereafter rests solely with the visitor.\n\nThe administration bears no responsibility for decisions taken by the visitor upon the basis of the content of this site. The page may be left at any moment.','If you have arrived from these channels, welcome to the space of SOLAR CYCLE.','- Brightness: the slider on the left.\n- Hide or show the clock settings: press the black field.\n- Full screen: press at the top left. To return to normal screen: press at the top right.','PILOT, the home page\nUNION, the navigate page\nDATE, the calendar page',COPY_TEXT]},
@@ -326,7 +326,7 @@
         '<div class="small">' + P.w + '</div>' + brandHTML() + '<div class="gap"></div>' +
         '<div class="small">' + HELLO_I18N[lang] + '</div>' +
         '<button id="translateBtn" class="' + (lang !== 'en' ? 'on' : '') + '">TRANSLATE</button>' +
-        '<div class="gap"></div><div class="gap"></div>' +
+        '<div class="gap"></div>' +
         '<div class="small" id="countDown"></div>' +
         '<div class="small">' + P.d + '</div>' +
         '<button id="copyBtn" class="pilotCopy">© Ksenos</button>';
