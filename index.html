@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; img-src 'self' https: data:[STRIPPED] connect-src https:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; img-src 'self' https: data:; connect-src https:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; upgrade-insecure-requests">
 <title>SOLAR CYCLE Watch 2027</title>
 <style>
     * { margin:0; padding:0; box-sizing:border-box; }
@@ -84,11 +84,11 @@
     <button data-lang="nl">NL</button><button data-lang="en">EN</button>
     <button data-lang="uk">UK</button><button data-lang="ru">RU</button>
     <button data-lang="he">HE</button><button data-lang="ar">AR</button>
+    <button data-lang="tr">TR</button><button data-lang="ku">KU</button>
     <button data-lang="ja">JA</button><button data-lang="zh">ZH</button>
     <button data-lang="ur">UR</button><button data-lang="hi">HI</button>
     <button data-lang="pt">PT</button><button data-lang="es">ES</button>
     <button data-lang="it">IT</button><button data-lang="fr">FR</button>
-    <button data-lang="da">DA</button><button data-lang="de">DE</button>
   </div>
 </div>
 <div class="box" id="botBox">
@@ -116,9 +116,10 @@
   }
   const SIGN_I18N = {
     nl:'Xenos', en:'Ksenos', uk:'Ксенос', ru:'Ксенос',
-    he:'קסנוס', ar:'كسينوس', ja:'クセノス', zh:'克塞诺斯',
+    he:'קסנוס', ar:'كسينوس', tr:'Ksenos', ku:'Ksenos',
+    ja:'クセノス', zh:'克塞诺斯',
     ur:'کسینوس', hi:'क्सेनोस', pt:'Xenos', es:'Xenos',
-    it:'Xenos', fr:'Xenos', da:'Xenos', de:'Xenos'
+    it:'Xenos', fr:'Xenos'
   };
   const COPY_TEXT = 'Official since 2027\nhttps://solarcyclewatch2027.github.io/ksenos/\nAll content, design, code, concept, translations, and the name SOLAR CYCLE Watch 2027 in all its languages belong to the author, © Ksenos.';
   const YES_TEXT_I18N = {
@@ -128,6 +129,8 @@
     ru:'Сумма под кнопкой ДА помнит ваш жест и показывает, сколько нас.',
     he:'הסכום מתחת לכפתור כן זוכר את המחווה שלכם ומראה כמה אנחנו.',
     ar:'المجموع أسفل زر نعم يتذكر إيماءتك ويُظهر عددنا.',
+    tr:'EVET düğmesinin altındaki toplam, hareketinizi hatırlar ve kaç kişi olduğumuzu gösterir.',
+    ku:'Kombûna di bin bişkoka ERÊ de tevgera we bi bîr tîne û nîşan dide ku em çend kes in.',
     ja:'はいボタンの下の合計は、あなたの身振りを覚え、私たちが何人いるかを示します。',
     zh:'是按钮下方的总数记住您的手势，并显示我们有多少人。',
     ur:'ہاں بٹن کے نیچے مجموعہ آپ کے اشارے کو یاد رکھتا ہے اور دکھاتا ہے کہ ہم کتنے ہیں۔',
@@ -135,9 +138,7 @@
     pt:'O total sob o botão SIM lembra o seu gesto e mostra quantos somos.',
     es:'El total bajo el botón SÍ recuerda tu gesto y muestra cuántos somos.',
     it:'Il totale sotto il pulsante SÌ ricorda il tuo gesto e mostra quanti siamo.',
-    fr:'Le total sous le bouton OUI se souvient de votre geste et montre combien nous sommes.',
-    da:'Totalen under JA-knappen husker din gestus og viser, hvor mange vi er.',
-    de:'Die Summe unter der JA-Taste erinnert sich an Ihre Geste und zeigt, wie viele wir sind.'
+    fr:'Le total sous le bouton OUI se souvient de votre geste et montre combien nous sommes.'
   };
   const I18N = {
     nl:{name:'SOLAR CYCLE',setup:'OPSTELLING',btn:{sec:'Seconde',min:'Minuut',hour:'Uur',moon:'Maan',sun:'Zon',date:'Datum',pulse:'Puls'},yes:{t:'JA zeggen',w:'Welkom bij SOLAR CYCLE Watch 2027.',y:'JA',total:'Totaal JA'}},
@@ -146,6 +147,8 @@
     ru:{name:'SOLAR CYCLE',setup:'НАСТРОЙКА',btn:{sec:'Секунда',min:'Минута',hour:'Час',moon:'Луна',sun:'Солнце',date:'Дата',pulse:'Пульс'},yes:{t:'Сказать ДА',w:'Добро пожаловать в SOLAR CYCLE Watch 2027.',y:'ДА',total:'Всего ДА'}},
     he:{name:'SOLAR CYCLE',setup:'הגדרה',btn:{sec:'שנייה',min:'דקה',hour:'שעה',moon:'ירח',sun:'שמש',date:'תאריך',pulse:'דופק'},yes:{t:'לומר כן',w:'ברוכים הבאים ל-SOLAR CYCLE Watch 2027.',y:'כן',total:'סך כן'}},
     ar:{name:'SOLAR CYCLE',setup:'إعداد',btn:{sec:'ثانية',min:'دقيقة',hour:'ساعة',moon:'قمر',sun:'شمس',date:'تاريخ',pulse:'نبض'},yes:{t:'قول نعم',w:'مرحباً بك في SOLAR CYCLE Watch 2027.',y:'نعم',total:'مجموع نعم'}},
+    tr:{name:'SOLAR CYCLE',setup:'KURULUM',btn:{sec:'Saniye',min:'Dakika',hour:'Saat',moon:'Ay',sun:'Güneş',date:'Tarih',pulse:'Nabız'},yes:{t:'EVET demek',w:'SOLAR CYCLE Watch 2027’ye hoş geldiniz.',y:'EVET',total:'Toplam EVET'}},
+    ku:{name:'SOLAR CYCLE',setup:'SAZKIRIN',btn:{sec:'Çirke',min:'Xulek',hour:'Saet',moon:'Heyv',sun:'Roj',date:'Dîrok',pulse:'Lêdan'},yes:{t:'ERÊ gotin',w:'Bi xêr hatî SOLAR CYCLE Watch 2027.',y:'ERÊ',total:'Kombûna ERÊ'}},
     ja:{name:'SOLAR CYCLE',setup:'設定',btn:{sec:'秒',min:'分',hour:'時',moon:'月',sun:'太陽',date:'日付',pulse:'脈拍'},yes:{t:'はいと言う',w:'SOLAR CYCLE Watch 2027 へようこそ。',y:'はい',total:'はい合計'}},
     zh:{name:'SOLAR CYCLE',setup:'设置',btn:{sec:'秒',min:'分钟',hour:'小时',moon:'月亮',sun:'太阳',date:'日期',pulse:'脉搏'},yes:{t:'说是',w:'欢迎来到 SOLAR CYCLE Watch 2027。',y:'是',total:'是总计'}},
     ur:{name:'SOLAR CYCLE',setup:'ترتیب',btn:{sec:'سیکنڈ',min:'منٹ',hour:'گھنٹہ',moon:'چاند',sun:'سورج',date:'تاریخ',pulse:'نبض'},yes:{t:'ہاں کہنا',w:'SOLAR CYCLE Watch 2027 میں خوش آمدید۔',y:'ہاں',total:'کل ہاں'}},
@@ -153,19 +156,17 @@
     pt:{name:'SOLAR CYCLE',setup:'CONFIGURAR',btn:{sec:'Segundo',min:'Minuto',hour:'Hora',moon:'Lua',sun:'Sol',date:'Data',pulse:'Pulso'},yes:{t:'Dizer SIM',w:'Bem-vindo ao SOLAR CYCLE Watch 2027.',y:'SIM',total:'Total SIM'}},
     es:{name:'SOLAR CYCLE',setup:'CONFIGURAR',btn:{sec:'Segundo',min:'Minuto',hour:'Hora',moon:'Luna',sun:'Sol',date:'Fecha',pulse:'Pulso'},yes:{t:'Decir SÍ',w:'Bienvenido al SOLAR CYCLE Watch 2027.',y:'SÍ',total:'Total SÍ'}},
     it:{name:'SOLAR CYCLE',setup:'IMPOSTAZIONE',btn:{sec:'Secondo',min:'Minuto',hour:'Ora',moon:'Luna',sun:'Sole',date:'Data',pulse:'Polso'},yes:{t:'Dire SÌ',w:'Benvenuto nel SOLAR CYCLE Watch 2027.',y:'SÌ',total:'Totale SÌ'}},
-    fr:{name:'SOLAR CYCLE',setup:'RÉGLAGE',btn:{sec:'Seconde',min:'Minute',hour:'Heure',moon:'Lune',sun:'Soleil',date:'Date',pulse:'Pouls'},yes:{t:'Dire OUI',w:'Bienvenue au SOLAR CYCLE Watch 2027.',y:'OUI',total:'Total OUI'}},
-    da:{name:'SOLAR CYCLE',setup:'OPSÆTNING',btn:{sec:'Sekund',min:'Minut',hour:'Time',moon:'Måne',sun:'Sol',date:'Dato',pulse:'Puls'},yes:{t:'At sige JA',w:'Velkommen til SOLAR CYCLE Watch 2027.',y:'JA',total:'Total JA'}},
-    de:{name:'SOLAR CYCLE',setup:'EINRICHTUNG',btn:{sec:'Sekunde',min:'Minute',hour:'Stunde',moon:'Mond',sun:'Sonne',date:'Datum',pulse:'Puls'},yes:{t:'JA sagen',w:'Willkommen zu SOLAR CYCLE Watch 2027.',y:'JA',total:'Gesamt JA'}}
+    fr:{name:'SOLAR CYCLE',setup:'RÉGLAGE',btn:{sec:'Seconde',min:'Minute',hour:'Heure',moon:'Lune',sun:'Soleil',date:'Date',pulse:'Pouls'},yes:{t:'Dire OUI',w:'Bienvenue au SOLAR CYCLE Watch 2027.',y:'OUI',total:'Total OUI'}}
   };
   const W_I18N = {
     nl:['Welkom bij'], en:['Welcome to'],
     uk:['Ласкаво просимо до'], ru:['Добро пожаловать в'],
     he:['ברוכים הבאים אל'], ar:['مرحباً بك في'],
+    tr:['Hoş geldiniz'], ku:['Bi xêr hatî'],
     ja:['ようこそ'], zh:['欢迎来到'],
     ur:['خوش آمدید'], hi:['स्वागत है'],
     pt:['Bem-vindo ao'], es:['Bienvenido al'],
-    it:['Benvenuto nel'], fr:['Bienvenue au'],
-    da:['Velkommen til'], de:['Willkommen zu']
+    it:['Benvenuto nel'], fr:['Bienvenue au']
   };
   const PREM_I18N = {
     nl:{w:'Welkom bij de Première',d:'00:00 1 januari 2027',wish:'Doe een wens voor nul.',r:'Resterende tijd',u:['dag','dagen','uur','uren','minuut','minuten','seconde','seconden']},
@@ -174,6 +175,8 @@
     ru:{w:'Добро пожаловать на Премьеру',d:'00:00 1 января 2027',wish:'Загадайте желание до нуля.',r:'Осталось времени',u:['день','дней','час','часов','минута','минут','секунда','секунд']},
     he:{w:'ברוכים הבאים לבכורה',d:'00:00 1 בינואר 2027',wish:'הביעו משאלה לפני האפס.',r:'הזמן שנותר',u:['יום','ימים','שעה','שעות','דקה','דקות','שנייה','שניות']},
     ar:{w:'مرحباً بكم في العرض الأول',d:'00:00 1 يناير 2027',wish:'تمنَّ أمنية قبل الصفر.',r:'الوقت المتبقي',u:['يوم','أيام','ساعة','ساعات','دقيقة','دقائق','ثانية','ثوانٍ']},
+    tr:{w:'Prömiyere hoş geldiniz',d:'00:00 1 Ocak 2027',wish:'Sıfırdan önce bir dilek tutun.',r:'Kalan süre',u:['gün','gün','saat','saat','dakika','dakika','saniye','saniye']},
+    ku:{w:'Bi xêr hatî pêşandanê',d:'00:00 1 Çile 2027',wish:'Berî sifirê daxwazekê bike.',r:'Dema mayî',u:['roj','roj','saet','saet','xulek','xulek','çirke','çirke']},
     ja:{w:'プレミアへようこそ',d:'00:00 2027年1月1日',wish:'ゼロの前に願いを。',r:'残り時間',u:['日','日','時間','時間','分','分','秒','秒']},
     zh:{w:'欢迎来到首映',d:'00:00 2027年1月1日',wish:'在零之前许个愿。',r:'剩余时间',u:['天','天','小时','小时','分钟','分钟','秒','秒']},
     ur:{w:'پریمیئر میں خوش آمدید',d:'00:00 1 جنوری 2027',wish:'صفر سے پہلے خواہش کریں۔',r:'باقی وقت',u:['دن','دن','گھنٹہ','گھنٹے','منٹ','منٹ','سیکنڈ','سیکنڈ']},
@@ -181,9 +184,7 @@
     pt:{w:'Bem-vindo à Estreia',d:'00:00 1 de janeiro de 2027',wish:'Faça um desejo antes do zero.',r:'Tempo restante',u:['dia','dias','hora','horas','minuto','minutos','segundo','segundos']},
     es:{w:'Bienvenido al Estreno',d:'00:00 1 de enero de 2027',wish:'Pide un deseo antes del cero.',r:'Tiempo restante',u:['día','días','hora','horas','minuto','minutos','segundo','segundos']},
     it:{w:'Benvenuto alla Prima',d:'00:00 1 gennaio 2027',wish:'Esprimi un desiderio prima dello zero.',r:'Tempo rimanente',u:['giorno','giorni','ora','ore','minuto','minuti','secondo','secondi']},
-    fr:{w:'Bienvenue à la Première',d:'00:00 1 janvier 2027',wish:'Faites un vœu avant zéro.',r:'Temps restant',u:['jour','jours','heure','heures','minute','minutes','seconde','secondes']},
-    da:{w:'Velkommen til Premieren',d:'00:00 1. januar 2027',wish:'Ønsk noget før nul.',r:'Tid tilbage',u:['dag','dage','time','timer','minut','minutter','sekund','sekunder']},
-    de:{w:'Willkommen zur Premiere',d:'00:00 1. Januar 2027',wish:'Wünschen Sie sich etwas vor der Null.',r:'Verbleibende Zeit',u:['Tag','Tage','Stunde','Stunden','Minute','Minuten','Sekunde','Sekunden']}
+    fr:{w:'Bienvenue à la Première',d:'00:00 1 janvier 2027',wish:'Faites un vœu avant zéro.',r:'Temps restant',u:['jour','jours','heure','heures','minute','minutes','seconde','secondes']}
   };
   const BOT_I18N = {
   en:{t:'Proverbs',w:'Welcome. This is SOLAR CYCLE Watch 2027. Choose a question below.',q:['About SOLAR CYCLE','How use','YTB / INSTAGRAM','Setting','MENU','Copyright'],a:['A visual model of the cycles of time.','The use of SOLAR CYCLE is undertaken at one\'s own responsibility. Content 18+.\n\nSOLAR CYCLE is an artistic project. The site offers no medical, psychological, financial, or other counsel. The decision concerning use, duration of viewing, and action thereafter rests solely with the visitor.\n\nThe administration bears no responsibility for decisions taken by the visitor upon the basis of the content of this site. The page may be left at any moment.','If you have arrived from these channels, welcome to the space of SOLAR CYCLE.','- Brightness: the slider on the left.\n- Hide or show the clock settings: press the black field.\n- Full screen: press at the top left. To return to normal screen: press at the top right.','PILOT, the home page\nUNION, the navigate page\nDATE, the calendar page',COPY_TEXT]},
@@ -192,6 +193,8 @@
   ru:{t:'Притчи',w:'Добро пожаловать. Это SOLAR CYCLE Watch 2027. Выберите вопрос ниже.',q:['О SOLAR CYCLE','Как пользоваться','YTB / INSTAGRAM','Настройки','MENU','Copyright'],a:['Визуальная модель циклов времени.','Пользование SOLAR CYCLE осуществляется на собственную ответственность. Контент 18+.\n\nSOLAR CYCLE является художественным проектом. Сайт не даёт медицинских, психологических, финансовых или иных советов. Решение о пользовании, длительности просмотра и действиях после этого принадлежит только посетителю.\n\nАдминистрация не несёт ответственности за решения посетителя на основе содержания этого сайта. Страницу можно покинуть в любой момент.','Если вы пришли с этих каналов, добро пожаловать в пространство SOLAR CYCLE.','- Яркость: ползунок слева.\n- Скрыть или показать настройки часов: нажмите чёрное поле.\n- Полный экран: нажмите вверху слева. Вернуться к обычному экрану: нажмите вверху справа.','PILOT, главная страница\nUNION, навигационная страница\nDATE, страница календаря',COPY_TEXT]},
   he:{t:'משלים',w:'ברוכים הבאים. זה SOLAR CYCLE Watch 2027. בחרו שאלה למטה.',q:['על SOLAR CYCLE','איך להשתמש','YTB / INSTAGRAM','הגדרות','MENU','Copyright'],a:['מודל חזותי של מחזורי הזמן.','השימוש ב-SOLAR CYCLE הוא על אחריות המשתמש בלבד. תוכן 18+.\n\nSOLAR CYCLE הוא פרויקט אמנותי. האתר אינו נותן ייעוץ רפואי, פסיכולוגי, כלכלי או אחר. ההחלטה על השימוש, משך הצפייה והפעולה לאחר מכן היא של המבקר בלבד.\n\nההנהלה אינה אחראית להחלטות המבקר על בסיס תוכן האתר. ניתן לעזוב את הדף בכל רגע.','אם הגעתם מערוצים אלה, ברוכים הבאים למרחב של SOLAR CYCLE.','- בהירות: המחוון משמאל.\n- הסתרה או הצגה של הגדרות השעון: לחצו על השדה השחור.\n- מסך מלא: לחצו למעלה משמאל. חזרה למסך רגיל: לחצו למעלה מימין.','PILOT, דף הבית\nUNION, דף הניווט\nDATE, דף לוח השנה',COPY_TEXT]},
   ar:{t:'أمثال',w:'مرحباً. هذه SOLAR CYCLE Watch 2027. اختر سؤالاً أدناه.',q:['عن SOLAR CYCLE','كيفية الاستخدام','YTB / INSTAGRAM','الإعدادات','MENU','Copyright'],a:['نموذج بصري لدورات الزمن.','استخدام SOLAR CYCLE على مسؤولية المستخدم وحده. المحتوى 18+.\n\nSOLAR CYCLE مشروع فني. الموقع لا يقدم مشورة طبية أو نفسية أو مالية أو غيرها. قرار الاستخدام ومدة المشاهدة والتصرف بعد ذلك يعود إلى الزائر وحده.\n\nالإدارة غير مسؤولة عن قرارات الزائر بناءً على محتوى هذا الموقع. يمكن مغادرة الصفحة في أي لحظة.','إذا جئت من هذه القنوات، مرحباً بك في فضاء SOLAR CYCLE.','- السطوع: المنزلق على اليسار.\n- إخفاء أو إظهار إعدادات الساعة: اضغط الحقل الأسود.\n- ملء الشاشة: اضغط أعلى اليسار. العودة إلى الشاشة العادية: اضغط أعلى اليمين.','PILOT، الصفحة الرئيسية\nUNION، صفحة التنقل\nDATE، صفحة التقويم',COPY_TEXT]},
+  tr:{t:'Atasözleri',w:'Hoş geldiniz. Bu SOLAR CYCLE Watch 2027. Aşağıdan bir soru seçin.',q:['SOLAR CYCLE hakkında','Nasıl kullanılır','YTB / INSTAGRAM','Ayarlar','MENU','Copyright'],a:['Zaman döngülerinin görsel bir modeli.','SOLAR CYCLE kullanımı kendi sorumluluğunuzdadır. İçerik 18+.\n\nSOLAR CYCLE sanatsal bir projedir. Site tıbbi, psikolojik, finansal veya başka bir tavsiye vermez. Kullanım, izleme süresi ve sonrasındaki eylem kararı yalnızca ziyaretçiye aittir.\n\nYönetim, ziyaretçinin bu sitenin içeriğine dayanarak aldığı kararlardan sorumlu değildir. Sayfa her an terk edilebilir.','Bu kanallardan geldiyseniz, SOLAR CYCLE alanına hoş geldiniz.','- Parlaklık: soldaki kaydırıcı.\n- Saat ayarlarını gizle veya göster: siyah alana basın.\n- Tam ekran: sol üste basın. Normal ekrana dönmek: sağ üste basın.','PILOT, ana sayfa\nUNION, gezinme sayfası\nDATE, takvim sayfası',COPY_TEXT]},
+  ku:{t:'Gotinên pêşiyan',w:'Bi xêr hatî. Ev SOLAR CYCLE Watch 2027 e. Li jêr pirseke hilbijêre.',q:['Der barê SOLAR CYCLE','Çawa tê bikaranîn','YTB / INSTAGRAM','Sazkirin','MENU','Copyright'],a:['Modeleke dîtbarî ya çerxên demê.','Bikaranîna SOLAR CYCLE bi berpirsiyariya xwe ye. Naverok 18+.\n\nSOLAR CYCLE projeyeke hunerî ye. Malper şîreta bijîşkî, derûnî, darayî an ya din nade. Biryara bikaranînê, dema temaşekirinê û kiryara piştî wê tenê ya mêvan e.\n\nRêveberî ji biryarên mêvan ên li ser bingeha naveroka vê malperê berpirsiyar nîne. Rûpel her dem dikare were terikandin.','Ger tu ji van kanalan hatî, bi xêr hatî qada SOLAR CYCLE.','- Ronahî: şemitokê li çepê.\n- Sazkirinên saetê veşêre an nîşan bide: qada reş bide.\n- Dîmendera tijî: li jor çepê bide. Vegera dîmendera asayî: li jor rastê bide.','PILOT, rûpela sereke\nUNION, rûpela gerînê\nDATE, rûpela salnameyê',COPY_TEXT]},
   ja:{t:'ことわざ',w:'ようこそ。SOLAR CYCLE Watch 2027です。下の質問を選んでください。',q:['SOLAR CYCLEについて','使い方','YTB / INSTAGRAM','設定','MENU','Copyright'],a:['時間の周期の視覚モデルです。','SOLAR CYCLEの使用は自己責任です。コンテンツは18歳以上向けです。\n\nSOLAR CYCLEは芸術プロジェクトです。このサイトは医療、心理、金融、その他の助言を与えません。使用、視聴時間、その後の行動の決定は訪問者だけのものです。\n\n管理者は、このサイトの内容に基づく訪問者の決定に責任を負いません。ページはいつでも離れることができます。','これらのチャンネルから来たなら、SOLAR CYCLEの空間へようこそ。','- 明るさ: 左のスライダー。\n- 時計の設定を隠す、または表示する: 黒い面を押してください。\n- 全画面: 左上を押してください。通常画面に戻る: 右上を押してください。','PILOT、ホームページ\nUNION、ナビゲーションページ\nDATE、カレンダーページ',COPY_TEXT]},
   zh:{t:'谚语',w:'欢迎。这是 SOLAR CYCLE Watch 2027。请选择下面的问题。',q:['关于 SOLAR CYCLE','如何使用','YTB / INSTAGRAM','设置','MENU','Copyright'],a:['时间周期的视觉模型。','使用 SOLAR CYCLE 由使用者自行负责。内容为18岁以上。\n\nSOLAR CYCLE 是一个艺术项目。本站不提供医疗、心理、金融或其他建议。使用、观看时长以及之后行动的决定只属于访客。\n\n管理方不对访客基于本站内容作出的决定负责。可以随时离开页面。','如果您来自这些频道，欢迎来到 SOLAR CYCLE 的空间。','- 亮度: 左侧滑杆。\n- 隐藏或显示时钟设置: 按黑色区域。\n- 全屏: 按左上方。返回普通屏幕: 按右上方。','PILOT，主页\nUNION，导航页\nDATE，日历页',COPY_TEXT]},
   ur:{t:'کہاوتیں',w:'خوش آمدید۔ یہ SOLAR CYCLE Watch 2027 ہے۔ نیچے سے سوال منتخب کریں۔',q:['SOLAR CYCLE کے بارے میں','استعمال کیسے کریں','YTB / INSTAGRAM','ترتیبات','MENU','Copyright'],a:['وقت کے چکروں کا بصری نمونہ۔','SOLAR CYCLE کا استعمال اپنی ذمہ داری پر ہے۔ مواد 18+ ہے۔\n\nSOLAR CYCLE ایک فنی منصوبہ ہے۔ سائٹ طبی، نفسیاتی، مالی یا کوئی اور مشورہ نہیں دیتی۔ استعمال، دیکھنے کی مدت اور اس کے بعد کے عمل کا فیصلہ صرف زائر کا ہے۔\n\nانتظامیہ اس سائٹ کے مواد کی بنیاد پر زائر کے فیصلوں کی ذمہ دار نہیں ہے۔ صفحہ کسی بھی لمحے چھوڑا جا سکتا ہے۔','اگر آپ ان چینلز سے آئے ہیں تو SOLAR CYCLE کی فضا میں خوش آمدید۔','- چمک: بائیں طرف سلائیڈر۔\n- گھڑی کی ترتیبات چھپائیں یا دکھائیں: کالے میدان کو دبائیں۔\n- مکمل اسکرین: اوپر بائیں دبائیں۔ عام اسکرین پر واپسی: اوپر دائیں دبائیں۔','PILOT، مرکزی صفحہ\nUNION، نیویگیشن صفحہ\nDATE، تقویم صفحہ',COPY_TEXT]},
@@ -199,9 +202,7 @@
   pt:{t:'Provérbios',w:'Bem-vindo. Este é o SOLAR CYCLE Watch 2027. Escolha uma pergunta abaixo.',q:['Sobre o SOLAR CYCLE','Como usar','YTB / INSTAGRAM','Configurações','MENU','Copyright'],a:['Um modelo visual dos ciclos do tempo.','O uso do SOLAR CYCLE é da própria responsabilidade. Conteúdo 18+.\n\nO SOLAR CYCLE é um projeto artístico. O site não dá conselhos médicos, psicológicos, financeiros ou outros. A decisão sobre o uso, a duração da visualização e a ação depois pertence só ao visitante.\n\nA administração não é responsável pelas decisões do visitante com base no conteúdo deste site. A página pode ser deixada a qualquer momento.','Se veio destes canais, bem-vindo ao espaço do SOLAR CYCLE.','- Brilho: o cursor à esquerda.\n- Ocultar ou mostrar as configurações do relógio: pressione o campo preto.\n- Tela cheia: pressione no canto superior esquerdo. Voltar à tela normal: pressione no canto superior direito.','PILOT, a página inicial\nUNION, a página de navegação\nDATE, a página do calendário',COPY_TEXT]},
   es:{t:'Proverbios',w:'Bienvenido. Este es el SOLAR CYCLE Watch 2027. Elige una pregunta abajo.',q:['Sobre el SOLAR CYCLE','Cómo usar','YTB / INSTAGRAM','Ajustes','MENU','Copyright'],a:['Un modelo visual de los ciclos del tiempo.','El uso del SOLAR CYCLE es bajo la propia responsabilidad. Contenido 18+.\n\nEl SOLAR CYCLE es un proyecto artístico. El sitio no da consejos médicos, psicológicos, financieros ni otros. La decisión sobre el uso, la duración de la vista y la acción después pertenece solo al visitante.\n\nLa administración no es responsable de las decisiones del visitante basadas en el contenido de este sitio. La página puede dejarse en cualquier momento.','Si has venido de estos canales, bienvenido al espacio del SOLAR CYCLE.','- Brillo: el deslizador a la izquierda.\n- Ocultar o mostrar los ajustes del reloj: presiona el campo negro.\n- Pantalla completa: presiona arriba a la izquierda. Volver a pantalla normal: presiona arriba a la derecha.','PILOT, la página principal\nUNION, la página de navegación\nDATE, la página del calendario',COPY_TEXT]},
   it:{t:'Proverbi',w:'Benvenuto. Questo è il SOLAR CYCLE Watch 2027. Scegli una domanda sotto.',q:['Sul SOLAR CYCLE','Come usare','YTB / INSTAGRAM','Impostazioni','MENU','Copyright'],a:['Un modello visivo dei cicli del tempo.','L\'uso del SOLAR CYCLE è sotto la propria responsabilità. Contenuto 18+.\n\nIl SOLAR CYCLE è un progetto artistico. Il sito non dà consigli medici, psicologici, finanziari o altri. La decisione sull\'uso, la durata della visione e l\'azione dopo appartiene solo al visitatore.\n\nL\'amministrazione non è responsabile delle decisioni del visitatore basate sul contenuto di questo sito. La pagina può essere lasciata in qualsiasi momento.','Se sei arrivato da questi canali, benvenuto nello spazio del SOLAR CYCLE.','- Luminosità: il cursore a sinistra.\n- Nascondere o mostrare le impostazioni dell\'orologio: premi il campo nero.\n- Schermo intero: premi in alto a sinistra. Tornare allo schermo normale: premi in alto a destra.','PILOT, la pagina principale\nUNION, la pagina di navigazione\nDATE, la pagina del calendario',COPY_TEXT]},
-  fr:{t:'Proverbes',w:'Bienvenue. Ceci est le SOLAR CYCLE Watch 2027. Choisissez une question ci-dessous.',q:['À propos du SOLAR CYCLE','Comment utiliser','YTB / INSTAGRAM','Réglages','MENU','Copyright'],a:['Un modèle visuel des cycles du temps.','L\'utilisation du SOLAR CYCLE se fait sous sa propre responsabilité. Contenu 18+.\n\nLe SOLAR CYCLE est un projet artistique. Le site ne donne aucun conseil médical, psychologique, financier ou autre. La décision concernant l\'utilisation, la durée de visionnage et l\'action ensuite appartient au seul visiteur.\n\nL\'administration n\'est pas responsable des décisions du visiteur fondées sur le contenu de ce site. La page peut être quittée à tout moment.','Si vous êtes venu de ces chaînes, bienvenue dans l\'espace du SOLAR CYCLE.','- Luminosité : le curseur à gauche.\n- Masquer ou montrer les réglages de l\'horloge : appuyez sur le champ noir.\n- Plein écran : appuyez en haut à gauche. Revenir à l\'écran normal : appuyez en haut à droite.','PILOT, la page d\'accueil\nUNION, la page de navigation\nDATE, la page du calendrier',COPY_TEXT]},
-  da:{t:'Ordsprog',w:'Velkommen. Dette er SOLAR CYCLE Watch 2027. Vælg et spørgsmål nedenfor.',q:['Om SOLAR CYCLE','Sådan bruges det','YTB / INSTAGRAM','Indstillinger','MENU','Copyright'],a:['En visuel model af tidens cyklusser.','Brugen af SOLAR CYCLE sker på eget ansvar. Indhold 18+.\n\nSOLAR CYCLE er et kunstnerisk projekt. Siden giver ingen medicinsk, psykologisk, finansiel eller anden rådgivning. Beslutningen om brug, seertid og handling derefter tilhører kun den besøgende.\n\nAdministrationen er ikke ansvarlig for den besøgendes beslutninger på grundlag af indholdet på denne side. Siden kan forlades når som helst.','Hvis du er kommet fra disse kanaler, velkommen til SOLAR CYCLEs rum.','- Lysstyrke: skyderen til venstre.\n- Skjul eller vis urindstillingerne: tryk på det sorte felt.\n- Fuld skærm: tryk øverst til venstre. Tilbage til normal skærm: tryk øverst til højre.','PILOT, forsiden\nUNION, navigationssiden\nDATE, kalendersiden',COPY_TEXT]},
-  de:{t:'Sprichwörter',w:'Willkommen. Dies ist SOLAR CYCLE Watch 2027. Wählen Sie eine Frage unten.',q:['Über SOLAR CYCLE','Wie benutzen','YTB / INSTAGRAM','Einstellungen','MENU','Copyright'],a:['Ein visuelles Modell der Zyklen der Zeit.','Die Benutzung von SOLAR CYCLE geschieht auf eigene Verantwortung. Inhalt 18+.\n\nSOLAR CYCLE ist ein künstlerisches Projekt. Die Seite gibt keinen medizinischen, psychologischen, finanziellen oder anderen Rat. Die Entscheidung über Benutzung, Sehdauer und Handeln danach gehört allein dem Besucher.\n\nDie Verwaltung ist nicht verantwortlich für Entscheidungen des Besuchers auf Grundlage des Inhalts dieser Seite. Die Seite kann jederzeit verlassen werden.','Wenn Sie von diesen Kanälen gekommen sind, willkommen im Raum von SOLAR CYCLE.','- Helligkeit: der Regler links.\n- Uhreinstellungen verbergen oder zeigen: drücken Sie das schwarze Feld.\n- Vollbild: drücken Sie oben links. Zurück zum normalen Bildschirm: drücken Sie oben rechts.','PILOT, die Startseite\nUNION, die Navigationsseite\nDATE, die Kalenderseite',COPY_TEXT]}
+  fr:{t:'Proverbes',w:'Bienvenue. Ceci est le SOLAR CYCLE Watch 2027. Choisissez une question ci-dessous.',q:['À propos du SOLAR CYCLE','Comment utiliser','YTB / INSTAGRAM','Réglages','MENU','Copyright'],a:['Un modèle visuel des cycles du temps.','L\'utilisation du SOLAR CYCLE se fait sous sa propre responsabilité. Contenu 18+.\n\nLe SOLAR CYCLE est un projet artistique. Le site ne donne aucun conseil médical, psychologique, financier ou autre. La décision concernant l\'utilisation, la durée de visionnage et l\'action ensuite appartient au seul visiteur.\n\nL\'administration n\'est pas responsable des décisions du visiteur fondées sur le contenu de ce site. La page peut être quittée à tout moment.','Si vous êtes venu de ces chaînes, bienvenue dans l\'espace du SOLAR CYCLE.','- Luminosité : le curseur à gauche.\n- Masquer ou montrer les réglages de l\'horloge : appuyez sur le champ noir.\n- Plein écran : appuyez en haut à gauche. Revenir à l\'écran normal : appuyez en haut à droite.','PILOT, la page d\'accueil\nUNION, la page de navigation\nDATE, la page du calendrier',COPY_TEXT]}
   };
   let lang = 'en';
   const brandHTML = () => '<div class="notranslate" translate="no" dir="auto">SOLAR CYCLE<br>Watch 2027</div>';
