@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; img-src 'self' https: data:; connect-src https:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; img-src 'self' https: data:[STRIPPED] connect-src https:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; upgrade-insecure-requests">
 <title>SOLAR CYCLE Watch 2027</title>
 <style>
     * { margin:0; padding:0; box-sizing:border-box; }
@@ -115,6 +115,7 @@
 </div>
 <script>
   const OPEN_AT = '2027-01-13T00:00:00+01:00';
+  const EVENT_AT = '2028-01-01T00:00:00+01:00';
   const MAINT_I18N = {
     nl:'Gesloten om technische redenen.', en:'Closed for technical reasons.',
     uk:'Закрито з технічних причин.', ru:'Закрыто по техническим причинам.',
@@ -256,6 +257,7 @@
   const yesCount = document.getElementById('yesCount');
   const orbs = {sec:document.getElementById('orbSec'),min:document.getElementById('orbMin'),hour:document.getElementById('orbHour'),moon:document.getElementById('orbMoon'),sun:document.getElementById('orbSun')};
   const openTime = new Date(OPEN_AT).getTime();
+  const eventTime = new Date(EVENT_AT).getTime();
   let page = Date.now() < openTime ? 'PREMIERE' : 'PILOT';
   let brightness = 0;
   let show = { sec:true, min:false, hour:false, moon:false, sun:false };
@@ -344,6 +346,17 @@
         '<div class="small">00:00 13.01.2027</div>' +
         '<button id="copyBtn" class="pilotCopy">© Ksenos</button>';
       bindTranslate(); bindCommon(); tickCount();
+    } else if (page === 'EVENT') {
+      const P = PREM_I18N[lang];
+      left.innerHTML =
+        '<div class="small">' + P.w + '</div>' + brandHTML() + '<div class="gap"></div>' +
+        '<div class="small">' + HELLO_I18N[lang] + '</div>' +
+        '<button id="translateBtn" class="' + (lang !== 'en' ? 'on' : '') + '">TRANSLATE</button>' +
+        '<div class="gap"></div>' +
+        '<div class="small" id="countDown"></div>' +
+        '<div class="small">00:00 01.01.2028</div>' +
+        '<button id="copyBtn" class="pilotCopy">© Ksenos</button>';
+      bindTranslate(); bindCommon(); tickCount();
     } else if (page === 'PILOT') {
       left.innerHTML =
         '<div class="small">' + W_I18N[lang][0] + '</div>' + brandHTML() +
@@ -406,8 +419,9 @@
   syncInternet(); setInterval(syncInternet, 600000);
   const nowSynced = () => new Date(Date.now() + timeOffset);
   function tickCount() {
-    if (page !== 'PREMIERE') return;
-    const diff = openTime - nowSynced().getTime();
+    if (page !== 'PREMIERE' && page !== 'EVENT') return;
+    const target = page === 'EVENT' ? eventTime : openTime;
+    const diff = target - nowSynced().getTime();
     if (diff <= 0) { page = 'PILOT'; render(); return; }
     const s = Math.floor(diff / 1000);
     const u = PREM_I18N[lang].u;
@@ -437,6 +451,8 @@
   document.getElementById('backdoor').onclick = e => {
     e.stopPropagation();
     if (page === 'PREMIERE') { page = 'PILOT'; render(); }
+    else if (page === 'PILOT') { page = 'EVENT'; render(); }
+    else if (page === 'EVENT') { page = 'PILOT'; render(); }
   };
   function placeOrb(el, angle, orbitR, cx, cy, size) {
     el.style.width = size + 'px'; el.style.height = size + 'px';
@@ -457,6 +473,11 @@
     const c = 'rgb(' + g + ',' + g + ',' + g + ')';
     let dotSize = baseSize;
     if (page === 'PILOT' || page === 'PREMIERE') dotSize = maxSize;
+    if (page === 'EVENT') {
+      const t = (now / 1000) % 60;
+      const phase = t < 30 ? t / 30 : 1 - (t - 30) / 30;
+      dotSize = phase * maxSize;
+    }
     if (page === 'DATE' && pulseMoving) {
       const t = ((now - pulseStart) / 1000) % 60;
       const phase = t < 30 ? t / 30 : 1 - (t - 30) / 30;
@@ -466,7 +487,7 @@
     dot.style.width = dotSize + 'px'; dot.style.height = dotSize + 'px';
     dot.style.left = cx + 'px'; dot.style.top = cy + 'px';
     dot.style.background = c;
-    dot.style.boxShadow = (page === 'PILOT' || page === 'PREMIERE') ? '0 0 60px 20px rgba(' + g + ',' + g + ',' + g + ',0.35)' : '0 0 10px 2px rgba(' + g + ',' + g + ',' + g + ',0.6)';
+    dot.style.boxShadow = (page === 'PILOT' || page === 'PREMIERE' || page === 'EVENT') ? '0 0 60px 20px rgba(' + g + ',' + g + ',' + g + ',0.35)' : '0 0 10px 2px rgba(' + g + ',' + g + ',' + g + ',0.6)';
     if (page === 'DATE' && dateLayerOn) {
       dateLayer.style.display = 'block';
       dateLayer.style.left = (cx + baseSize) + 'px';
@@ -489,7 +510,7 @@
     angles.sun = ((dayOfYear % 365) / 365) * Math.PI * 2 + Math.PI/2;
     Object.keys(orbs).forEach(k => {
       const el = orbs[k];
-      if ((page === 'PREMIERE' && k !== 'sec') || !show[k]) { el.style.display = 'none'; return; }
+      if (page === 'EVENT' || (page === 'PREMIERE' && k !== 'sec') || !show[k]) { el.style.display = 'none'; return; }
       el.style.display = 'block';
       el.style.background = c;
       el.style.boxShadow = '0 0 10px 2px rgba(' + g + ',' + g + ',' + g + ',0.6)';
