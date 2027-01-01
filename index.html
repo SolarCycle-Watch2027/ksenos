@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; img-src 'self' https: data:[STRIPPED] connect-src https:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; img-src 'self' https: data:; connect-src https:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; upgrade-insecure-requests">
 <title>SOLAR CYCLE Watch 2027</title>
 <style>
     * { margin:0; padding:0; box-sizing:border-box; }
@@ -55,6 +55,7 @@
   #yesActionBtn:disabled { color:#555; border-color:#222; }
   #screenStrip { position:fixed; left:0; top:0; width:100%; height:4dvh; display:flex; z-index:200; }
   #fullOn, #fullOff { width:50%; height:100%; background:transparent; border:0; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  #backdoor { position:fixed; right:0; bottom:0; width:56px; height:56px; background:transparent; border:0; z-index:300; cursor:default; -webkit-tap-highlight-color:transparent; }
   @media (max-width:768px) {
     html, body { height:auto; overflow-y:auto; overflow-x:hidden; }
     body { flex-direction:column; }
@@ -63,6 +64,7 @@
 </style>
 </head>
 <body>
+<button id="backdoor" aria-label=""></button>
 <div id="screenStrip"><button id="fullOn" aria-label="fullscreen"></button><button id="fullOff" aria-label="normal screen"></button></div>
 <div id="left"></div>
 <div id="right">
@@ -110,7 +112,17 @@
   </div>
 </div>
 <script>
-  const OPEN_AT = '2027-01-01T00:00:00+01:00';
+  const OPEN_AT = '2027-01-13T00:00:00+01:00';
+  const MAINT_I18N = {
+    nl:'Gesloten om technische redenen.', en:'Closed for technical reasons.',
+    uk:'Закрито з технічних причин.', ru:'Закрыто по техническим причинам.',
+    he:'סגור מסיבות טכניות.', ar:'مغلق لأسباب تقنية.',
+    tr:'Teknik nedenlerle kapalı.', ku:'Ji ber sedemên teknîkî girtî ye.',
+    ja:'技術的な理由により閉鎖中です。', zh:'因技术原因关闭。',
+    ur:'تکنیکی وجوہات کی بنا پر بند ہے۔', hi:'तकनीकी कारणों से बंद है।',
+    pt:'Fechado por motivos técnicos.', es:'Cerrado por motivos técnicos.',
+    it:'Chiuso per motivi tecnici.', fr:'Fermé pour raisons techniques.'
+  };
   if (location.protocol === 'http:' && !['localhost','127.0.0.1'].includes(location.hostname)) {
     location.replace('https://' + location.host + location.pathname + location.search + location.hash);
   }
@@ -169,22 +181,22 @@
     it:['Benvenuto nel'], fr:['Bienvenue au']
   };
   const PREM_I18N = {
-    nl:{w:'Welkom bij de Première',d:'00:00 1 januari 2027',wish:'Doe een wens voor nul.',r:'Resterende tijd',u:['dag','dagen','uur','uren','minuut','minuten','seconde','seconden']},
-    en:{w:'Welcome to the Premiere',d:'00:00 1 January 2027',wish:'Make a wish before zero.',r:'Time remaining',u:['day','days','hour','hours','minute','minutes','second','seconds']},
-    uk:{w:'Ласкаво просимо на Прем\'єру',d:'00:00 1 січня 2027',wish:'Загадайте бажання до нуля.',r:'Залишилося часу',u:['день','днів','година','годин','хвилина','хвилин','секунда','секунд']},
-    ru:{w:'Добро пожаловать на Премьеру',d:'00:00 1 января 2027',wish:'Загадайте желание до нуля.',r:'Осталось времени',u:['день','дней','час','часов','минута','минут','секунда','секунд']},
-    he:{w:'ברוכים הבאים לבכורה',d:'00:00 1 בינואר 2027',wish:'הביעו משאלה לפני האפס.',r:'הזמן שנותר',u:['יום','ימים','שעה','שעות','דקה','דקות','שנייה','שניות']},
-    ar:{w:'مرحباً بكم في العرض الأول',d:'00:00 1 يناير 2027',wish:'تمنَّ أمنية قبل الصفر.',r:'الوقت المتبقي',u:['يوم','أيام','ساعة','ساعات','دقيقة','دقائق','ثانية','ثوانٍ']},
-    tr:{w:'Prömiyere hoş geldiniz',d:'00:00 1 Ocak 2027',wish:'Sıfırdan önce bir dilek tutun.',r:'Kalan süre',u:['gün','gün','saat','saat','dakika','dakika','saniye','saniye']},
-    ku:{w:'Bi xêr hatî pêşandanê',d:'00:00 1 Çile 2027',wish:'Berî sifirê daxwazekê bike.',r:'Dema mayî',u:['roj','roj','saet','saet','xulek','xulek','çirke','çirke']},
-    ja:{w:'プレミアへようこそ',d:'00:00 2027年1月1日',wish:'ゼロの前に願いを。',r:'残り時間',u:['日','日','時間','時間','分','分','秒','秒']},
-    zh:{w:'欢迎来到首映',d:'00:00 2027年1月1日',wish:'在零之前许个愿。',r:'剩余时间',u:['天','天','小时','小时','分钟','分钟','秒','秒']},
-    ur:{w:'پریمیئر میں خوش آمدید',d:'00:00 1 جنوری 2027',wish:'صفر سے پہلے خواہش کریں۔',r:'باقی وقت',u:['دن','دن','گھنٹہ','گھنٹے','منٹ','منٹ','سیکنڈ','سیکنڈ']},
-    hi:{w:'प्रीमियर में स्वागत है',d:'00:00 1 जनवरी 2027',wish:'शून्य से पहले इच्छा करें।',r:'शेष समय',u:['दिन','दिन','घंटा','घंटे','मिनट','मिनट','सेकंड','सेकंड']},
-    pt:{w:'Bem-vindo à Estreia',d:'00:00 1 de janeiro de 2027',wish:'Faça um desejo antes do zero.',r:'Tempo restante',u:['dia','dias','hora','horas','minuto','minutos','segundo','segundos']},
-    es:{w:'Bienvenido al Estreno',d:'00:00 1 de enero de 2027',wish:'Pide un deseo antes del cero.',r:'Tiempo restante',u:['día','días','hora','horas','minuto','minutos','segundo','segundos']},
-    it:{w:'Benvenuto alla Prima',d:'00:00 1 gennaio 2027',wish:'Esprimi un desiderio prima dello zero.',r:'Tempo rimanente',u:['giorno','giorni','ora','ore','minuto','minuti','secondo','secondi']},
-    fr:{w:'Bienvenue à la Première',d:'00:00 1 janvier 2027',wish:'Faites un vœu avant zéro.',r:'Temps restant',u:['jour','jours','heure','heures','minute','minutes','seconde','secondes']}
+    nl:{w:'Welkom bij de Première',d:'00:00 13 januari 2027',wish:'Doe een wens voor nul.',r:'Resterende tijd',u:['dag','dagen','uur','uren','minuut','minuten','seconde','seconden']},
+    en:{w:'Welcome to the Premiere',d:'00:00 13 January 2027',wish:'Make a wish before zero.',r:'Time remaining',u:['day','days','hour','hours','minute','minutes','second','seconds']},
+    uk:{w:'Ласкаво просимо на Прем\'єру',d:'00:00 13 січня 2027',wish:'Загадайте бажання до нуля.',r:'Залишилося часу',u:['день','днів','година','годин','хвилина','хвилин','секунда','секунд']},
+    ru:{w:'Добро пожаловать на Премьеру',d:'00:00 13 января 2027',wish:'Загадайте желание до нуля.',r:'Осталось времени',u:['день','дней','час','часов','минута','минут','секунда','секунд']},
+    he:{w:'ברוכים הבאים לבכורה',d:'00:00 13 בינואר 2027',wish:'הביעו משאלה לפני האפס.',r:'הזמן שנותר',u:['יום','ימים','שעה','שעות','דקה','דקות','שנייה','שניות']},
+    ar:{w:'مرحباً بكم في العرض الأول',d:'00:00 13 يناير 2027',wish:'تمنَّ أمنية قبل الصفر.',r:'الوقت المتبقي',u:['يوم','أيام','ساعة','ساعات','دقيقة','دقائق','ثانية','ثوانٍ']},
+    tr:{w:'Prömiyere hoş geldiniz',d:'00:00 13 Ocak 2027',wish:'Sıfırdan önce bir dilek tutun.',r:'Kalan süre',u:['gün','gün','saat','saat','dakika','dakika','saniye','saniye']},
+    ku:{w:'Bi xêr hatî pêşandanê',d:'00:00 13 Çile 2027',wish:'Berî sifirê daxwazekê bike.',r:'Dema mayî',u:['roj','roj','saet','saet','xulek','xulek','çirke','çirke']},
+    ja:{w:'プレミアへようこそ',d:'00:00 2027年1月13日',wish:'ゼロの前に願いを。',r:'残り時間',u:['日','日','時間','時間','分','分','秒','秒']},
+    zh:{w:'欢迎来到首映',d:'00:00 2027年1月13日',wish:'在零之前许个愿。',r:'剩余时间',u:['天','天','小时','小时','分钟','分钟','秒','秒']},
+    ur:{w:'پریمیئر میں خوش آمدید',d:'00:00 13 جنوری 2027',wish:'صفر سے پہلے خواہش کریں۔',r:'باقی وقت',u:['دن','دن','گھنٹہ','گھنٹے','منٹ','منٹ','سیکنڈ','سیکنڈ']},
+    hi:{w:'प्रीमियर में स्वागत है',d:'00:00 13 जनवरी 2027',wish:'शून्य से पहले इच्छा करें।',r:'शेष समय',u:['दिन','दिन','घंटा','घंटे','मिनट','मिनट','सेकंड','सेकंड']},
+    pt:{w:'Bem-vindo à Estreia',d:'00:00 13 de janeiro de 2027',wish:'Faça um desejo antes do zero.',r:'Tempo restante',u:['dia','dias','hora','horas','minuto','minutos','segundo','segundos']},
+    es:{w:'Bienvenido al Estreno',d:'00:00 13 de enero de 2027',wish:'Pide un deseo antes del cero.',r:'Tiempo restante',u:['día','días','hora','horas','minuto','minutos','segundo','segundos']},
+    it:{w:'Benvenuto alla Prima',d:'00:00 13 gennaio 2027',wish:'Esprimi un desiderio prima dello zero.',r:'Tempo rimanente',u:['giorno','giorni','ora','ore','minuto','minuti','secondo','secondi']},
+    fr:{w:'Bienvenue à la Première',d:'00:00 13 janvier 2027',wish:'Faites un vœu avant zéro.',r:'Temps restant',u:['jour','jours','heure','heures','minute','minutes','seconde','secondes']}
   };
   const HELLO_I18N = {
     nl:'Hallo, lieve Familie!<br>Gelukkig nieuwjaar!',
@@ -321,14 +333,13 @@
   function render() {
     panel.classList.toggle('show', page === 'UNION' || page === 'DATE');
     if (page === 'PREMIERE') {
-      const P = PREM_I18N[lang];
       left.innerHTML =
-        '<div class="small">' + P.w + '</div>' + brandHTML() + '<div class="gap"></div>' +
-        '<div class="small">' + HELLO_I18N[lang] + '</div>' +
+        brandHTML() + '<div class="gap"></div>' +
+        '<div class="small">' + MAINT_I18N[lang] + '</div>' +
         '<button id="translateBtn" class="' + (lang !== 'en' ? 'on' : '') + '">TRANSLATE</button>' +
         '<div class="gap"></div>' +
         '<div class="small" id="countDown"></div>' +
-        '<div class="small">' + P.d + '</div>' +
+        '<div class="small">00:00 13.01.2027</div>' +
         '<button id="copyBtn" class="pilotCopy">© Ksenos</button>';
       bindTranslate(); bindCommon(); tickCount();
     } else if (page === 'PILOT') {
@@ -420,6 +431,10 @@
   document.getElementById('fullOff').onclick = e => {
     e.stopPropagation();
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+  };
+  document.getElementById('backdoor').onclick = e => {
+    e.stopPropagation();
+    if (page === 'PREMIERE') { page = 'PILOT'; render(); }
   };
   function placeOrb(el, angle, orbitR, cx, cy, size) {
     el.style.width = size + 'px'; el.style.height = size + 'px';
