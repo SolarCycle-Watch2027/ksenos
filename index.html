@@ -54,7 +54,9 @@
   #yesActionBtn:disabled { color:#555; border-color:#222; }
   #screenStrip { position:fixed; left:0; top:0; width:100%; height:4dvh; display:flex; z-index:200; }
   #fullOn, #fullOff { width:50%; height:100%; background:transparent; border:0; cursor:pointer; -webkit-tap-highlight-color:transparent; }
-  #backdoor { position:fixed; right:0; bottom:0; width:56px; height:56px; background:transparent; border:0; z-index:300; cursor:default; -webkit-tap-highlight-color:transparent; }
+  .keyBtn { position:fixed; width:19px; height:19px; border-radius:50%; background:rgba(255,255,255,0.2); border:0; z-index:300; cursor:default; padding:0; -webkit-tap-highlight-color:transparent; }
+  #keyCenter, #keyOrbit, #keyBottom { transform:translate(-50%,-50%); }
+  #keyCorner { right:0; bottom:0; }
   @media (max-height:500px) {
     #left { justify-content:flex-start; overflow-y:auto; }
   }
@@ -66,7 +68,10 @@
 </style>
 </head>
 <body>
-<button id="backdoor" aria-label=""></button>
+<button class="keyBtn" id="keyCenter" aria-label=""></button>
+<button class="keyBtn" id="keyOrbit" aria-label=""></button>
+<button class="keyBtn" id="keyCorner" aria-label=""></button>
+<button class="keyBtn" id="keyBottom" aria-label=""></button>
 <div id="screenStrip"><button id="fullOn" aria-label="fullscreen"></button><button id="fullOff" aria-label="normal screen"></button></div>
 <div id="left"></div>
 <div id="right">
@@ -116,6 +121,7 @@
 <script>
   const OPEN_AT = '2027-01-13T00:00:00+01:00';
   const EVENT_AT = '2028-01-01T00:00:00+01:00';
+  const PRIVATE_AT = '2027-01-19T00:00:00+01:00';
   const MAINT_I18N = {
     nl:'Gesloten om technische redenen.', en:'Closed for technical reasons.',
     uk:'Закрито з технічних причин.', ru:'Закрыто по техническим причинам.',
@@ -255,15 +261,20 @@
   const yesWelcome = document.getElementById('yesWelcome');
   const yesActionBtn = document.getElementById('yesActionBtn');
   const yesCount = document.getElementById('yesCount');
+  const keyCenter = document.getElementById('keyCenter');
+  const keyOrbit = document.getElementById('keyOrbit');
+  const keyBottom = document.getElementById('keyBottom');
   const orbs = {sec:document.getElementById('orbSec'),min:document.getElementById('orbMin'),hour:document.getElementById('orbHour'),moon:document.getElementById('orbMoon'),sun:document.getElementById('orbSun')};
   const openTime = new Date(OPEN_AT).getTime();
   const eventTime = new Date(EVENT_AT).getTime();
+  const privateTime = new Date(PRIVATE_AT).getTime();
   let page = Date.now() < openTime ? 'PREMIERE' : 'PILOT';
   let brightness = 0;
   let show = { sec:true, min:false, hour:false, moon:false, sun:false };
   let pulseMoving = false;
   let pulseStart = 0;
   let dateLayerOn = false;
+  let armed = null, armedUntil = 0;
   let yesTotal = 0, yesLocked = false;
   try { yesTotal = parseInt(localStorage.getItem('sw_yes_count') || '0', 10) || 0; } catch(e) {}
   function renderYes() {
@@ -335,6 +346,7 @@
     if (tb) tb.onclick = e => { e.stopPropagation(); langBox.classList.toggle('show'); };
   }
   function render() {
+    armed = null;
     panel.classList.toggle('show', page === 'UNION' || page === 'DATE');
     if (page === 'PREMIERE') {
       left.innerHTML =
@@ -346,15 +358,15 @@
         '<div class="small">00:00 13.01.2027</div>' +
         '<button id="copyBtn" class="pilotCopy">© Ksenos</button>';
       bindTranslate(); bindCommon(); tickCount();
-    } else if (page === 'EVENT') {
+    } else if (page === 'EVENT' || page === 'PRIVATE') {
       const P = PREM_I18N[lang];
       left.innerHTML =
-        '<div class="small">' + P.w + '</div>' + brandHTML() + '<div class="gap"></div>' +
+        '<div class="small">' + (page === 'PRIVATE' ? 'PRIVATE EVENT' : P.w) + '</div>' + brandHTML() + '<div class="gap"></div>' +
         '<div class="small">' + HELLO_I18N[lang] + '</div>' +
         '<button id="translateBtn" class="' + (lang !== 'en' ? 'on' : '') + '">TRANSLATE</button>' +
         '<div class="gap"></div>' +
         '<div class="small" id="countDown"></div>' +
-        '<div class="small">00:00 01.01.2028</div>' +
+        '<div class="small">' + (page === 'PRIVATE' ? '00:00 19.01.2027' : '00:00 01.01.2028') + '</div>' +
         '<button id="copyBtn" class="pilotCopy">© Ksenos</button>';
       bindTranslate(); bindCommon(); tickCount();
     } else if (page === 'PILOT') {
@@ -419,8 +431,8 @@
   syncInternet(); setInterval(syncInternet, 600000);
   const nowSynced = () => new Date(Date.now() + timeOffset);
   function tickCount() {
-    if (page !== 'PREMIERE' && page !== 'EVENT') return;
-    const target = page === 'EVENT' ? eventTime : openTime;
+    if (page !== 'PREMIERE' && page !== 'EVENT' && page !== 'PRIVATE') return;
+    const target = page === 'EVENT' ? eventTime : page === 'PRIVATE' ? privateTime : openTime;
     const diff = target - nowSynced().getTime();
     if (diff <= 0) { page = 'PILOT'; render(); return; }
     const s = Math.floor(diff / 1000);
@@ -448,11 +460,29 @@
     e.stopPropagation();
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
   };
-  document.getElementById('backdoor').onclick = e => {
+  function armKey(type) { armed = type; armedUntil = Date.now() + 3000; }
+  function keyAlive(type) { return armed === type && Date.now() <= armedUntil; }
+  keyCenter.onclick = e => {
     e.stopPropagation();
+    if (['PREMIERE','PILOT','EVENT','PRIVATE'].includes(page)) armKey('backdoor');
+  };
+  keyOrbit.onclick = e => {
+    e.stopPropagation();
+    if (page === 'PILOT') armKey('private');
+  };
+  document.getElementById('keyCorner').onclick = e => {
+    e.stopPropagation();
+    if (!keyAlive('backdoor')) { armed = null; return; }
+    armed = null;
     if (page === 'PREMIERE') { page = 'PILOT'; render(); }
     else if (page === 'PILOT') { page = 'EVENT'; render(); }
-    else if (page === 'EVENT') { page = 'PILOT'; render(); }
+    else if (page === 'EVENT' || page === 'PRIVATE') { page = 'PILOT'; render(); }
+  };
+  keyBottom.onclick = e => {
+    e.stopPropagation();
+    if (!keyAlive('private')) { armed = null; return; }
+    armed = null;
+    if (page === 'PILOT') { page = 'PRIVATE'; render(); }
   };
   function placeOrb(el, angle, orbitR, cx, cy, size) {
     el.style.width = size + 'px'; el.style.height = size + 'px';
@@ -471,6 +501,15 @@
     const dt = nowSynced();
     const g = Math.max(0, Math.min(255, Math.round(255 * 0.30 * (1 + brightness / 100))));
     const c = 'rgb(' + g + ',' + g + ',' + g + ')';
+    keyCenter.style.left = (rect.left + cx) + 'px';
+    keyCenter.style.top = (rect.top + cy) + 'px';
+    keyCenter.style.display = ['PREMIERE','PILOT','EVENT','PRIVATE'].includes(page) ? 'block' : 'none';
+    keyOrbit.style.left = (rect.left + cx + orbitR) + 'px';
+    keyOrbit.style.top = (rect.top + cy) + 'px';
+    keyOrbit.style.display = page === 'PILOT' ? 'block' : 'none';
+    keyBottom.style.left = (rect.left + cx - orbitR) + 'px';
+    keyBottom.style.top = (rect.top + cy) + 'px';
+    keyBottom.style.display = page === 'PILOT' ? 'block' : 'none';
     let dotSize = baseSize;
     if (page === 'PILOT' || page === 'PREMIERE') dotSize = maxSize;
     if (page === 'EVENT') {
@@ -510,7 +549,10 @@
     angles.sun = ((dayOfYear % 365) / 365) * Math.PI * 2 + Math.PI/2;
     Object.keys(orbs).forEach(k => {
       const el = orbs[k];
-      if (page === 'EVENT' || (page === 'PREMIERE' && k !== 'sec') || !show[k]) { el.style.display = 'none'; return; }
+      let visible = show[k];
+      if (page === 'EVENT') visible = false;
+      if (page === 'PREMIERE' || page === 'PRIVATE') visible = k === 'sec';
+      if (!visible) { el.style.display = 'none'; return; }
       el.style.display = 'block';
       el.style.background = c;
       el.style.boxShadow = '0 0 10px 2px rgba(' + g + ',' + g + ',' + g + ',0.6)';
